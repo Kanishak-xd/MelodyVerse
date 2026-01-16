@@ -19,7 +19,7 @@ const limiter = rateLimit({
 
 // Middleware
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  origin: process.env.CORS_ORIGIN,
   credentials: true
 }));
 app.use(express.json());
@@ -29,7 +29,7 @@ app.use('/api/', limiter);
 // Routes
 app.use('/api/auth', authRoutes);
 
-// Health check route
+// Health check
 app.get('/api/health', (req, res) => {
   res.json({ 
     success: true, 
@@ -38,7 +38,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Error handling middleware
+// Error handling
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
@@ -48,7 +48,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 404 handler
+// 404
 app.use((req, res) => {
   res.status(404).json({
     success: false,
