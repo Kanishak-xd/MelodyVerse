@@ -1,52 +1,32 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tw-animate-css";
+
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette - Inspired by dgbd.jpg */
-  --color-mint: #a8e6cf;
-  --color-mint-light: #c8f5e0;
-  --color-mint-dark: #88c6af;
-  
-  --color-peach: #ffd3b6;
-  --color-peach-light: #ffe8d6;
-  --color-peach-dark: #ffb896;
-  
-  --color-lavender: #d4c5f9;
-  --color-lavender-light: #e4d5ff;
-  --color-lavender-dark: #b4a5d9;
-  
-  --color-sky: #b8e0f6;
-  --color-sky-light: #d8f0ff;
-  --color-sky-dark: #98c0d6;
-  
-  --color-coral: #ffaaa5;
-  --color-coral-light: #ffcac5;
-  --color-coral-dark: #ff8a85;
-  
-  --color-cream: #fff4e6;
-  --color-cream-dark: #ffe4c6;
-  
   /* Font Families */
   --font-sans: 'Source Sans Pro', system-ui, -apple-system, sans-serif;
   --font-heading: 'Roboto', system-ui, -apple-system, sans-serif;
 }
 
-/* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
-
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-cream);
-  color: #2c3e50;
+  background-color: white;
+  color: black;
   line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.2;
@@ -58,19 +38,19 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #1a1a2e;
-    color: #eee;
-  }
+/* Dim, darken and blur root when dialog is open */
+body:has([role="dialog"][data-state="open"]) #root,
+body:has([data-slot="sheet-content"][data-state="open"]) #root {
+  filter: blur(15px) brightness(0.4);
+  pointer-events: none;
+  user-select: none;
 }
 
-.dark {
-  background-color: #1a1a2e;
-  color: #eee;
-}
-
-.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  color: #fff;
+/* Ensure dialogs have opaque white background */
+[role="dialog"],
+[data-slot="sheet-content"] {
+  background-color: white;
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
 }

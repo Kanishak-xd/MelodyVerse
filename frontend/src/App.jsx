@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import Navbar from './components/Navbar';
+import { Header } from '@/components/header-with-search';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import Homepage from './pages/Homepage';
@@ -12,8 +12,8 @@ function App() {
     <AuthProvider>
       <Router>
         <div className="flex flex-col min-h-screen">
-          <Navbar />
-          <main className="flex-grow">
+          <Header />
+          <main className="grow">
             <Routes>
               <Route path="/" element={<Homepage />} />
               <Route path="/login" element={<Login />} />
@@ -45,7 +45,6 @@ function App() {
               <Route path="*" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-3xl font-bold">404 - Page Not Found</h1></div>} />
             </Routes>
           </main>
-          <Footer />
         </div>
       </Router>
     </AuthProvider>
