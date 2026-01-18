@@ -84,20 +84,20 @@ A modern, full-stack music streaming authentication system built with React.js, 
 
 ## Screenshots
 
-### Homepage
-![Homepage](./screenshots/homepage.png)
-
-### Signup Page
-![Signup Page](./screenshots/signup.png)
+### Home Page & Feature Tour
+![Home, Search & Settings](./frontend/src/screenshots/home+search+settings+light.gif)
 
 ### Login Page
-![Login Page](./screenshots/login.png)
+![Login Page](./frontend/src/screenshots/login.png)
 
-### Navigation - Mobile Menu
-![Mobile Menu](./screenshots/mobile-menu.png)
+### Signup Page
+![Signup Page](./frontend/src/screenshots/signup.png)
 
-### Keyboard Navigation
-![Keyboard Focus](./screenshots/keyboard-focus.png)
+### Settings - Dark Mode
+![Settings Dark](./frontend/src/screenshots/settings-dark.png)
+
+### Mobile Responsiveness & Dark Mode
+![Mobile & Dark Mode](./frontend/src/screenshots/mobile-responsiveness+dark-mode.gif)
 
 ---
 

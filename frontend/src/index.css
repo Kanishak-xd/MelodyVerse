@@ -16,9 +16,18 @@
 
 body {
   font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Theme-aware body background */
+body[data-theme="light"] {
   background-color: white;
   color: black;
-  line-height: 1.6;
+}
+
+body[data-theme="dark"] {
+  background-color: #0a0a0a;
+  color: white;
 }
 
 h1,
@@ -143,10 +152,18 @@ a:focus-visible {
 
 /* Theme-aware hover effects */
 .theme-button-hover:hover {
-  background-color: var(--theme-button-hover-bg) !important;
-  color: var(--theme-button-hover-text) !important;
+  background-color: var(--theme-button-hover-bg);
+  color: var(--theme-button-hover-text);
 }
 
 .theme-link-hover:hover {
-  background-color: var(--theme-link-hover-bg) !important;
+  background-color: var(--theme-link-hover-bg);
+}
+
+/* Remove purple focus ring from search modal input */
+[cmdk-input]:focus,
+[cmdk-input]:focus-visible {
+  outline: none;
+  box-shadow: none;
+  --tw-ring-shadow: none;
 }

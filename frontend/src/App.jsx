@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
@@ -11,6 +12,11 @@ import Settings from './pages/Settings';
 
 function AppContent() {
   const { theme } = useTheme();
+
+  // Apply theme to body element for CSS selectors
+  useEffect(() => {
+    document.body.setAttribute('data-theme', theme);
+  }, [theme]);
 
   return (
     <div className="flex flex-col min-h-screen" data-theme={theme}>

@@ -34,11 +34,11 @@ export function Header() {
 	return (
 		<header
 			className={cn(
-				'sticky top-0 z-50 w-full border-b backdrop-blur-lg')}
+				'sticky top-0 z-50 w-full border-b backdrop-blur-lg',
+				'bg-background/95 supports-backdrop-filter:bg-background/80'
+			)}
 			style={{
-				backgroundColor: 'var(--theme-bg-secondary)',
-				borderColor: 'var(--theme-border-primary)',
-				opacity: 0.95
+				borderColor: 'var(--theme-border-primary)'
 			}}>
 			<nav
 				role="navigation"
@@ -54,7 +54,7 @@ export function Header() {
 						<div className="hidden lg:flex items-center gap-3">
 							{links.map((link) => (
 								<a
-									className={buttonVariants({ variant: 'ghost' })}
+									className={buttonVariants({ variant: 'ghost' }) + " theme-link-hover"}
 									style={{ color: 'var(--theme-text-primary)' }}
 									href={link.href}>
 									{link.label}
@@ -90,7 +90,7 @@ export function Header() {
 						<div className="hidden items-center gap-6 lg:flex">
 							{links.map((link) => (
 								<a
-									className={buttonVariants({ variant: 'ghost' })}
+									className={buttonVariants({ variant: 'ghost' }) + " theme-link-hover"}
 									style={{ color: 'var(--theme-text-primary)' }}
 									href={link.href}>
 									{link.label}
@@ -110,7 +110,7 @@ export function Header() {
 							</Button>
 						</div>
 					)}
-					<SearchModal data={blogs}>
+					<SearchModal data={musicData}>
 						<Button variant="outline"
 							aria-label="Search"
 							style={{
@@ -224,65 +224,65 @@ export function Header() {
 	);
 }
 
-const blogs = [
+const musicData = [
 	{
-		id: 'blog-1',
-		title: 'The Future of Web Dev',
-		description: 'A quick look at upcoming web technologies.',
-		category: 'Web Dev',
+		id: 'song-1',
+		title: 'Blinding Lights',
+		description: 'The Weeknd • After Hours',
+		category: 'Song',
 	},
 	{
-		id: 'blog-2',
-		title: 'Minimalist Design Tips',
-		description: 'Learn how less can often be more in UI design.',
-		category: 'Design',
+		id: 'song-2',
+		title: 'Midnight City',
+		description: 'M83 • Hurry Up, We\'re Dreaming',
+		category: 'Song',
 	},
 	{
-		id: 'blog-3',
-		title: 'Boosting Page Speed',
-		description: 'Simple tricks to make your site load faster.',
-		category: 'Performance',
+		id: 'song-3',
+		title: 'Instant Destiny',
+		description: 'Tame Impala • The Slow Rush',
+		category: 'Song',
 	},
 	{
-		id: 'blog-4',
-		title: 'Intro to TypeScript',
-		description: 'Why TypeScript makes JavaScript safer and clearer.',
-		category: 'Programming',
+		id: 'artist-1',
+		title: 'The Weeknd',
+		description: 'Artist • 85.4M Monthly Listeners',
+		category: 'Artist',
 	},
 	{
-		id: 'blog-5',
-		title: 'Dark Mode Design',
-		description: 'Best practices for building a dark theme UI.',
-		category: 'Design',
+		id: 'artist-2',
+		title: 'Tame Impala',
+		description: 'Artist • 22.1M Monthly Listeners',
+		category: 'Artist',
 	},
 	{
-		id: 'blog-6',
-		title: 'Understanding APIs',
-		description: 'Breaking down REST and GraphQL for beginners.',
-		category: 'Backend',
+		id: 'album-1',
+		title: 'After Hours',
+		description: 'The Weeknd • 2020',
+		category: 'Album',
 	},
 	{
-		id: 'blog-7',
-		title: 'CSS Grid Basics',
-		description: 'A quick guide to building layouts with CSS Grid.',
-		category: 'Frontend',
+		id: 'album-2',
+		title: 'The Slow Rush',
+		description: 'Tame Impala • 2020',
+		category: 'Album',
 	},
 	{
-		id: 'blog-8',
-		title: 'React State Management',
-		description: 'Exploring useState, Redux, and other options.',
-		category: 'Frontend',
+		id: 'song-4',
+		title: 'Heat Waves',
+		description: 'Glass Animals • Dreamland',
+		category: 'Song',
 	},
 	{
-		id: 'blog-9',
-		title: 'SEO in 2025',
-		description: 'Trends and tips to rank higher on Google.',
-		category: 'SEO',
+		id: 'song-5',
+		title: 'Levitating',
+		description: 'Dua Lipa • Future Nostalgia',
+		category: 'Song',
 	},
 	{
-		id: 'blog-10',
-		title: 'Debugging Like a Pro',
-		description: 'Tools and techniques to fix bugs faster.',
-		category: 'Programming',
+		id: 'song-6',
+		title: 'Save Your Tears',
+		description: 'The Weeknd • After Hours',
+		category: 'Song',
 	},
 ];

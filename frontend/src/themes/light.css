@@ -18,12 +18,12 @@
     /* Button Colors */
     --theme-button-bg: #ffffff;
     --theme-button-border: #e5e7eb;
-    --theme-button-hover-bg: #f9fafb;
+    --theme-button-hover-bg: #e7e7e7;
     --theme-button-text: #374151;
     --theme-button-hover-text: #111827;
 
     /* Link Hover Colors */
-    --theme-link-hover-bg: #f3f4f6;
+    --theme-link-hover-bg: #e2e2e2;
 
     /* Avatar Colors */
     --theme-avatar-bg: #e5e7eb;
