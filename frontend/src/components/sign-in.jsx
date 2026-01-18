@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, User } from 'lucide-react';
 import { AvatarUploader } from '@/components/avatar-uploader';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useTheme } from '@/context/ThemeContext';
+
 
 // --- SUB-COMPONENTS ---
 
@@ -9,7 +11,12 @@ const GlassInputWrapper = ({
   children
 }) => (
   <div
-    className="rounded-2xl border border-gray-300/50 bg-gray-200/50 backdrop-blur-sm transition-colors focus-within:border-violet-400 focus-within:bg-violet-50/30">
+    className="rounded-2xl border transition-colors focus-within:border-violet-400 focus-within:bg-violet-50/10"
+    style={{
+      borderColor: 'var(--theme-border-primary)',
+      backgroundColor: 'var(--theme-bg-tertiary)',
+      opacity: 0.8
+    }}>
     {children}
   </div>
 );
@@ -30,21 +37,26 @@ export const SignInPage = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const { theme } = useTheme();
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8 bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center p-8 transition-colors duration-300"
+      data-theme={theme}
+      style={{ backgroundColor: 'var(--theme-bg-primary)' }}>
       <div className={isSignup ? "w-full max-w-5xl grid md:grid-cols-2 gap-20 items-stretch min-h-[600px]" : "w-full max-w-md"}>
         {/* Form Section */}
         <section className="w-full">
           <div className="w-full">
             <div className="flex flex-col gap-6">
               <h1
-                className="animate-element animate-delay-100 text-4xl md:text-5xl font-semibold leading-tight">{title}</h1>
-              <p className="animate-element animate-delay-200 text-muted-foreground">{description}</p>
+                className="animate-element animate-delay-100 text-4xl md:text-5xl font-semibold leading-tight"
+                style={{ color: 'var(--theme-text-primary)' }}>{title}</h1>
+              <p className="animate-element animate-delay-200 text-muted-foreground"
+                style={{ color: 'var(--theme-text-secondary)' }}>{description}</p>
 
               <form className="space-y-5" onSubmit={onSignIn} aria-label={isSignup ? "Sign up form" : "Sign in form"}>
                 <div className="animate-element animate-delay-300">
-                  <label htmlFor="email" className="text-sm font-medium text-gray-500">Email Address</label>
+                  <label htmlFor="email" className="text-sm font-medium" style={{ color: 'var(--theme-text-secondary)' }}>Email Address</label>
                   <GlassInputWrapper>
                     <input
                       id="email"
@@ -55,13 +67,14 @@ export const SignInPage = ({
                       aria-required="true"
                       aria-label="Email address"
                       placeholder="Enter your email"
-                      className="w-full bg-transparent text-sm p-4 rounded-2xl focus:outline-none" />
+                      className="w-full bg-transparent text-sm p-4 rounded-2xl focus:outline-none"
+                      style={{ color: 'var(--theme-text-primary)' }} />
                   </GlassInputWrapper>
                 </div>
 
                 {isSignup && (
                   <div className="animate-element animate-delay-350">
-                    <label htmlFor="username" className="text-sm font-medium text-gray-500">Username (optional)</label>
+                    <label htmlFor="username" className="text-sm font-medium" style={{ color: 'var(--theme-text-secondary)' }}>Username (optional)</label>
                     <GlassInputWrapper>
                       <input
                         id="username"
@@ -70,13 +83,14 @@ export const SignInPage = ({
                         autoComplete="username"
                         aria-label="Username (optional)"
                         placeholder="Choose a username"
-                        className="w-full bg-transparent text-sm p-4 rounded-2xl" />
+                        className="w-full bg-transparent text-sm p-4 rounded-2xl"
+                        style={{ color: 'var(--theme-text-primary)' }} />
                     </GlassInputWrapper>
                   </div>
                 )}
 
                 <div className="animate-element animate-delay-400">
-                  <label htmlFor="password" className="text-sm font-medium text-gray-500">Password</label>
+                  <label htmlFor="password" className="text-sm font-medium" style={{ color: 'var(--theme-text-secondary)' }}>Password</label>
                   <GlassInputWrapper>
                     <div className="relative">
                       <input
@@ -89,7 +103,8 @@ export const SignInPage = ({
                         aria-label="Password"
                         placeholder="Enter your password"
                         onChange={isSignup ? onPasswordChange : undefined}
-                        className="w-full bg-transparent text-sm p-4 pr-12 rounded-2xl focus:outline-none" />
+                        className="w-full bg-transparent text-sm p-4 pr-12 rounded-2xl focus:outline-none"
+                        style={{ color: 'var(--theme-text-primary)' }} />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
@@ -109,7 +124,7 @@ export const SignInPage = ({
 
                 {isSignup && (
                   <div className="animate-element animate-delay-450">
-                    <label htmlFor="confirmPassword" className="text-sm font-medium text-gray-500">Confirm Password</label>
+                    <label htmlFor="confirmPassword" className="text-sm font-medium" style={{ color: 'var(--theme-text-secondary)' }}>Confirm Password</label>
                     <GlassInputWrapper>
                       <div className="relative">
                         <input
@@ -121,7 +136,8 @@ export const SignInPage = ({
                           aria-required="true"
                           aria-label="Confirm password"
                           placeholder="Re-enter your password"
-                          className="w-full bg-transparent text-sm p-4 pr-12 rounded-2xl focus:outline-none" />
+                          className="w-full bg-transparent text-sm p-4 pr-12 rounded-2xl focus:outline-none"
+                          style={{ color: 'var(--theme-text-primary)' }} />
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -142,7 +158,7 @@ export const SignInPage = ({
                     className="animate-element animate-delay-500 flex items-center justify-between text-sm">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" name="rememberMe" className="custom-checkbox" />
-                      <span className="text-foreground/90">Keep me signed in</span>
+                      <span className="text-foreground/90" style={{ color: 'var(--theme-text-primary)' }}>Keep me signed in</span>
                     </label>
                     <a
                       href="#"
@@ -162,7 +178,7 @@ export const SignInPage = ({
                         aria-label="I agree to the Terms and Conditions and Privacy Policy"
                         className="mt-1 h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500 cursor-pointer"
                       />
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm" style={{ color: 'var(--theme-text-secondary)' }}>
                         I agree to the{' '}
                         <a href="#" className="text-violet-600 hover:underline">
                           Terms and Conditions
@@ -178,7 +194,13 @@ export const SignInPage = ({
 
                 <button
                   type="submit"
-                  className="animate-element animate-delay-600 w-full rounded-2xl bg-black/90 text-white py-4 font-medium cursor-pointer hover:bg-black/80 transition-colors">
+                  className="animate-element animate-delay-600 w-full rounded-2xl py-4 font-medium cursor-pointer theme-button-hover-bg transition-colors"
+                  style={{
+                    backgroundColor: 'var(--theme-button-bg)',
+                    color: 'var(--theme-button-text)',
+                    borderColor: 'var(--theme-button-border)',
+                    borderWidth: '1px'
+                  }}>
                   {isSignup ? 'Create Account' : 'Sign In'}
                 </button>
               </form>
@@ -206,6 +228,7 @@ export const SignInPage = ({
     </div>
   );
 };
+
 
 // Password Strength Indicator Component
 const PasswordStrengthIndicator = ({ strength }) => {
@@ -259,17 +282,18 @@ const AvatarUploaderSection = ({ avatarUrl, onAvatarUpload }) => {
   return (
     <div className="flex flex-col items-center justify-center gap-6 rounded-lg w-full h-full pb-20 px-8">
       <div className="text-center">
-        <h3 className="text-xl font-semibold text-gray-900 mb-2">Profile Picture</h3>
+        <h3 className="text-xl font-semibold mb-2" style={{ color: 'var(--theme-text-primary)' }}>Profile Picture</h3>
       </div>
       <AvatarUploader onUpload={onAvatarUpload}>
         <div className="cursor-pointer group">
-          <Avatar className="h-64 w-64 border-4 border-gray-200 group-hover:border-violet-400 transition-colors">
+          <Avatar className="h-64 w-64 border-4 group-hover:border-violet-400 transition-colors"
+            style={{ borderColor: 'var(--theme-border-primary)' }}>
             <AvatarImage src={avatarUrl} alt="Profile" />
-            <AvatarFallback className="bg-gray-200">
-              <User className="h-32 w-32 text-gray-400" />
+            <AvatarFallback style={{ backgroundColor: 'var(--theme-avatar-bg)' }}>
+              <User className="h-32 w-32" style={{ color: 'var(--theme-avatar-icon)' }} />
             </AvatarFallback>
           </Avatar>
-          <p className="text-xs text-gray-500 mt-3 text-center">Click to upload</p>
+          <p className="text-xs mt-3 text-center" style={{ color: 'var(--theme-text-tertiary)' }}>Click to upload</p>
         </div>
       </AvatarUploader>
 

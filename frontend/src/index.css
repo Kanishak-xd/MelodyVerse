@@ -160,6 +160,18 @@ a:focus-visible {
   background-color: var(--theme-link-hover-bg);
 }
 
+.theme-button-hover-bg:hover {
+  background-color: var(--theme-button-hover-bg) !important;
+  color: var(--theme-button-hover-text) !important;
+  border-color: var(--theme-button-hover-border, var(--theme-button-border)) !important;
+}
+
+.theme-logout-hover-bg:hover {
+  background-color: var(--theme-logout-hover-bg) !important;
+  color: var(--theme-logout-hover-text) !important;
+  border-color: var(--theme-logout-hover-border) !important;
+}
+
 /* Remove purple focus ring from search modal input */
 [cmdk-input]:focus,
 [cmdk-input]:focus-visible {

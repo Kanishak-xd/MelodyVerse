@@ -81,7 +81,7 @@ export function Header() {
 									borderColor: 'var(--theme-button-border)',
 									color: 'var(--theme-button-text)'
 								}}
-								className="flex py-4.25 items-center gap-2 cursor-pointer theme-button-hover">
+								className="flex py-4.25 items-center gap-2 cursor-pointer theme-logout-hover-bg">
 								<LogOut className="h-4 w-4" aria-hidden="true" />
 								Logout
 							</Button>
@@ -98,14 +98,23 @@ export function Header() {
 							))}
 							<Button asChild
 								style={{
-									backgroundColor: 'var(--theme-button-bg)',
+									backgroundColor: 'var(--theme-navbar-signup-bg)',
 									borderColor: 'var(--theme-button-border)',
-									color: 'var(--theme-button-text)'
+									color: 'var(--theme-navbar-signup-text)',
+									'--theme-button-hover-bg': 'var(--theme-navbar-signup-hover-bg)',
+									'--theme-button-hover-text': 'var(--theme-navbar-signup-hover-text)'
 								}}
-								className="cursor-pointer theme-button-hover">
+								className="cursor-pointer theme-button-hover-bg">
 								<Link to="/signup">Sign up</Link>
 							</Button>
-							<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer">
+							<Button asChild
+								style={{
+									backgroundColor: 'var(--theme-navbar-login-bg)',
+									color: 'var(--theme-navbar-login-text)',
+									'--theme-button-hover-bg': 'var(--theme-navbar-login-hover-bg)',
+									'--theme-button-hover-text': 'var(--theme-navbar-login-hover-text)'
+								}}
+								className="cursor-pointer theme-button-hover-bg">
 								<Link to="/login">Log in</Link>
 							</Button>
 						</div>
@@ -118,7 +127,7 @@ export function Header() {
 								borderColor: 'var(--theme-button-border)',
 								color: 'var(--theme-button-text)'
 							}}
-							className="relative size-9 cursor-pointer p-0 xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1 theme-button-hover">
+							className="relative size-9 cursor-pointer p-0 xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1 theme-button-hover-bg">
 							<span className="hidden xl:inline-flex">Search...</span>
 							<span className="sr-only">Search</span>
 							<SearchIcon className="size-4" aria-hidden="true" />
@@ -134,8 +143,8 @@ export function Header() {
 									backgroundColor: 'var(--theme-button-bg)',
 									borderColor: 'var(--theme-button-border)'
 								}}
-								className="size-9 cursor-pointer p-0 theme-button-hover">
-								<Settings className="size-4" aria-hidden="true" style={{ color: 'var(--theme-button-text)' }} />
+								className="size-9 cursor-pointer p-0 theme-button-hover-bg">
+								<Settings className="size-4" aria-hidden="true" />
 							</Button>
 						</Link>
 					)}
@@ -194,7 +203,7 @@ export function Header() {
 												borderColor: 'var(--theme-button-border)',
 												color: 'var(--theme-button-text)'
 											}}
-											className="w-full flex items-center justify-center gap-2 cursor-pointer theme-button-hover">
+											className="w-full flex items-center justify-center theme-logout-hover-bg gap-2 cursor-pointer">
 											<LogOut className="h-4 w-4" />
 											Logout
 										</Button>
@@ -203,14 +212,23 @@ export function Header() {
 									<>
 										<Button asChild
 											style={{
-												backgroundColor: 'var(--theme-button-bg)',
+												backgroundColor: 'var(--theme-navbar-signup-bg)',
 												borderColor: 'var(--theme-button-border)',
-												color: 'var(--theme-button-text)'
+												color: 'var(--theme-navbar-signup-text)',
+												'--theme-button-hover-bg': 'var(--theme-navbar-signup-hover-bg)',
+												'--theme-button-hover-text': 'var(--theme-navbar-signup-hover-text)'
 											}}
-											className="hover:bg-neutral-300 cursor-pointer shadow-md border theme-button-hover" onClick={() => setOpen(false)}>
+											className="cursor-pointer shadow-md border theme-button-hover-bg" onClick={() => setOpen(false)}>
 											<Link to="/signup">Sign up</Link>
 										</Button>
-										<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer" onClick={() => setOpen(false)}>
+										<Button asChild
+											style={{
+												backgroundColor: 'var(--theme-navbar-login-bg)',
+												color: 'var(--theme-navbar-login-text)',
+												'--theme-button-hover-bg': 'var(--theme-navbar-login-hover-bg)',
+												'--theme-button-hover-text': 'var(--theme-navbar-login-hover-text)'
+											}}
+											className="cursor-pointer border theme-button-hover-bg" onClick={() => setOpen(false)}>
 											<Link to="/login">Log in</Link>
 										</Button>
 									</>

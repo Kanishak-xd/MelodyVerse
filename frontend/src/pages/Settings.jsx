@@ -26,8 +26,8 @@ export default function Settings() {
 
                 {/* User Info Card */}
                 <div className="rounded-xl border-2 p-8 mb-8" style={{
-                    backgroundColor: 'var(--theme-bg-secondary)',
-                    borderColor: 'var(--theme-border-primary)'
+                    backgroundColor: 'var(--theme-button-bg)',
+                    borderColor: ' var(--theme-border-primary)'
                 }}>
                     <h2 className="text-2xl font-semibold mb-6" style={{ color: 'var(--theme-text-primary)' }}>Profile</h2>
 
@@ -66,7 +66,7 @@ export default function Settings() {
                         <div className="flex gap-3 pt-4">
                             <Button
                                 variant="outline"
-                                className="flex-1 cursor-pointer theme-button-hover"
+                                className="flex-1 cursor-pointer theme-button-hover-bg"
                                 style={{
                                     backgroundColor: 'var(--theme-button-bg)',
                                     borderColor: 'var(--theme-button-border)',
@@ -78,7 +78,7 @@ export default function Settings() {
                                 variant="outline"
                                 onClick={handleLogout}
                                 aria-label="Log out of your account"
-                                className="flex-1 cursor-pointer theme-button-hover"
+                                className="flex-1 cursor-pointer theme-logout-hover-bg"
                                 style={{
                                     backgroundColor: 'var(--theme-button-bg)',
                                     borderColor: 'var(--theme-button-border)',
@@ -93,7 +93,7 @@ export default function Settings() {
 
                 {/* Theme Section */}
                 <div className="rounded-xl border-2 p-8" style={{
-                    backgroundColor: 'var(--theme-bg-secondary)',
+                    backgroundColor: 'var(--theme-button-bg)',
                     borderColor: 'var(--theme-border-primary)'
                 }}>
                     <h2 className="text-2xl font-semibold mb-6" style={{ color: 'var(--theme-text-primary)' }}>Theme</h2>
@@ -103,14 +103,17 @@ export default function Settings() {
                         {/* Light Theme */}
                         <button
                             onClick={() => setTheme('light')}
-                            className="w-24 h-24 rounded-xl transition-all cursor-pointer flex items-center justify-center border-2"
+                            className="w-24 h-24 rounded-xl transition-all cursor-pointer flex items-center justify-center"
                             style={{
-                                backgroundColor: 'var(--theme-button-bg)',
-                                borderColor: theme === 'light' ? '#8b5cf6' : 'var(--theme-button-border)'
+                                backgroundColor: 'var(--theme-button-bg)'
                             }}
                             aria-label="Light theme">
                             <div className="text-center">
-                                <div className="w-12 h-12 bg-white border border-gray-300 rounded-lg mx-auto mb-2"></div>
+                                <div className="w-12 h-12 bg-white rounded-lg mx-auto mb-2 border-2"
+                                    style={{
+                                        borderColor: theme === 'light' ? '#8b5cf6' : 'var(--theme-button-border)'
+                                    }}>
+                                </div>
                                 <span className="text-xs font-medium" style={{ color: 'var(--theme-text-primary)' }}>Light</span>
                             </div>
                         </button>
@@ -118,21 +121,24 @@ export default function Settings() {
                         {/* Dark Theme */}
                         <button
                             onClick={() => setTheme('dark')}
-                            className="w-24 h-24 rounded-xl transition-all cursor-pointer flex items-center justify-center border-2"
+                            className="w-24 h-24 rounded-xl transition-all cursor-pointer flex items-center justify-center"
                             style={{
-                                backgroundColor: 'var(--theme-button-bg)',
-                                borderColor: theme === 'dark' ? '#8b5cf6' : 'var(--theme-button-border)'
+                                backgroundColor: 'var(--theme-button-bg)'
                             }}
                             aria-label="Dark theme">
                             <div className="text-center">
-                                <div className="w-12 h-12 bg-black rounded-lg mx-auto mb-2"></div>
+                                <div className="w-12 h-12 bg-black rounded-lg mx-auto mb-2 border-2"
+                                    style={{
+                                        borderColor: theme === 'dark' ? '#8b5cf6' : 'var(--theme-button-border)'
+                                    }}>
+                                </div>
                                 <span className="text-xs font-medium" style={{ color: 'var(--theme-text-primary)' }}>Dark</span>
                             </div>
                         </button>
 
                         {/* Gradient Theme */}
                         <button
-                            className="w-24 h-24 rounded-xl transition-all cursor-pointer flex items-center justify-center border-2"
+                            className="w-24 h-24 rounded-xl transition-all cursor-pointer flex items-center justify-center"
                             style={{
                                 backgroundColor: 'var(--theme-button-bg)',
                                 borderColor: 'var(--theme-button-border)',
@@ -140,9 +146,13 @@ export default function Settings() {
                                 cursor: 'not-allowed'
                             }}
                             disabled
-                            aria-label="Gradient theme (coming soon)">
+                            aria-label="Colour Theme 1">
                             <div className="text-center">
-                                <div className="w-12 h-12 bg-linear-to-br from-violet-500 via-purple-500 to-pink-500 rounded-lg mx-auto mb-2"></div>
+                                <div className="w-12 h-12 bg-linear-to-br from-violet-500 via-purple-500 to-pink-500 rounded-lg mx-auto mb-2 border-2"
+                                    style={{
+                                        borderColor: theme === 'color-theme-1' ? '#8b5cf6' : 'var(--theme-button-border)'
+                                    }}>
+                                </div>
                                 <span className="text-xs font-medium" style={{ color: 'var(--theme-text-tertiary)' }}>Colored</span>
                             </div>
                         </button>

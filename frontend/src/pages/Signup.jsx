@@ -3,12 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { SignInPage } from '@/components/sign-in';
 import { SuccessNotification } from '@/components/success-notification';
 import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/context/ThemeContext';
+
 import api from '@/utils/api';
 import { validateEmail, validatePassword, getPasswordStrength } from '@/utils/validation';
 
 export default function Signup() {
     const navigate = useNavigate();
     const { login } = useAuth();
+    const { theme } = useTheme();
+
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
@@ -126,16 +130,21 @@ export default function Signup() {
     };
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen" data-theme={theme}>
             {/* Loading Overlay */}
             {loading && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
-                    <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-sm mx-4 text-center">
+                <div className="fixed inset-0 backdrop-blur-sm z-50 flex items-center justify-center"
+                    style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                    <div className="rounded-2xl p-8 shadow-2xl max-w-sm mx-4 text-center border"
+                        style={{
+                            backgroundColor: 'var(--theme-bg-primary)',
+                            borderColor: 'var(--theme-border-primary)'
+                        }}>
                         <div className="mb-4">
                             <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-violet-500 border-t-transparent"></div>
                         </div>
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">Creating Your Account</h3>
-                        <p className="text-sm text-gray-600">
+                        <h3 className="text-xl font-semibold mb-2" style={{ color: 'var(--theme-text-primary)' }}>Creating Your Account</h3>
+                        <p className="text-sm" style={{ color: 'var(--theme-text-secondary)' }}>
                             {avatarFile ? 'Uploading profile picture and setting up your account...' : 'Setting up your account...'}
                         </p>
                     </div>

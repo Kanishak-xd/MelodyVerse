@@ -12,6 +12,8 @@ import {
 } from '@/components/modal';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useTheme } from '@/context/ThemeContext';
+
 
 export function AvatarUploader({
 	children,
@@ -22,6 +24,8 @@ export function AvatarUploader({
 }) {
 	const [crop, setCrop] = React.useState({ x: 0, y: 0 });
 	const [zoom, setZoom] = React.useState(1);
+	const { theme } = useTheme();
+
 
 	const [isPending, setIsPending] = React.useState(false);
 	const [photo, setPhoto] = React.useState({
@@ -90,9 +94,12 @@ export function AvatarUploader({
 				dismissible: photo?.file ? false : true,
 			}}>
 			<ModalTrigger asChild>{children}</ModalTrigger>
-			<ModalContent className="h-max md:max-w-md px-0 py-0">
-				<ModalHeader className="py-4 px-4 border-b border-b-neutral-200 bg-neutral-50 rounded-t-xl">
-					<ModalTitle>Upload Image</ModalTitle>
+			<ModalContent className="h-max md:max-w-md px-0 py-0 overflow-hidden"
+				data-theme={theme}
+				style={{ backgroundColor: 'var(--theme-bg-primary)', borderColor: 'var(--theme-border-primary)' }}>
+				<ModalHeader className="py-4 px-4 border-b"
+					style={{ backgroundColor: 'var(--theme-bg-secondary)', borderColor: 'var(--theme-border-primary)' }}>
+					<ModalTitle style={{ color: 'var(--theme-text-primary)' }}>Upload Image</ModalTitle>
 				</ModalHeader>
 				<ModalBody className="space-y-2 py-3">
 					<Input
@@ -100,7 +107,12 @@ export function AvatarUploader({
 						onChange={handleFileChange}
 						type="file"
 						accept="image/*"
-						className="border border-neutral-200 cursor-pointer" />
+						className="cursor-pointer"
+						style={{
+							backgroundColor: 'var(--theme-button-bg)',
+							color: 'var(--theme-text-primary)',
+							borderColor: 'var(--theme-border-primary)'
+						}} />
 					{photo?.file && (
 						<div
 							className="bg-accent relative aspect-square w-full overflow-hidden rounded-lg">
@@ -121,18 +133,29 @@ export function AvatarUploader({
 					)}
 				</ModalBody>
 
-				<ModalFooter className="grid px-6 py-4 w-full grid-cols-2 gap-2 border-t border-t-neutral-200 bg-neutral-50 rounded-b-xl">
+				<ModalFooter className="grid px-6 py-4 w-full grid-cols-2 gap-2 border-t"
+					style={{ backgroundColor: 'var(--theme-bg-secondary)', borderColor: 'var(--theme-border-primary)' }}>
 					<Button
-						className="w-full bg-white shadow-md border border-neutral-200 cursor-pointer"
-						color="danger"
+						className="w-full shadow-md border cursor-pointer theme-button-hover-bg"
+						style={{
+							backgroundColor: 'var(--theme-button-bg)',
+							color: 'var(--theme-button-text)',
+							borderColor: 'var(--theme-button-border)'
+						}}
 						disabled={isPending}
 						onClick={() => onOpenChange(false)}>
 						Cancel
 					</Button>
 
 					<Button
-						className="w-full bg-black text-white cursor-pointer"
+						className="w-full cursor-pointer theme-button-hover-bg"
 						type="button"
+						style={{
+							backgroundColor: 'var(--theme-button-bg)',
+							color: 'var(--theme-button-text)',
+							borderColor: 'var(--theme-button-border)',
+							borderWidth: '1px'
+						}}
 						onClick={handleUpdate}
 						disabled={isPending}>
 						{isPending ? 'Uploading...' : 'Update'}

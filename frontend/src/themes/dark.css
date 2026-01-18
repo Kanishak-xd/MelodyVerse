@@ -33,4 +33,14 @@
     --theme-logout-hover-bg: #450a0a;
     --theme-logout-hover-text: #fca5a5;
     --theme-logout-hover-border: #7f1d1d;
+
+    /* Navbar Specific Buttons */
+    --theme-navbar-login-bg: #ffffff;
+    --theme-navbar-login-text: #000000;
+    --theme-navbar-login-hover-bg: #e5e5e5;
+    --theme-navbar-login-hover-text: #000000;
+    --theme-navbar-signup-bg: transparent;
+    --theme-navbar-signup-text: #fafafa;
+    --theme-navbar-signup-hover-bg: #262626;
+    --theme-navbar-signup-hover-text: #fafafa;
 }

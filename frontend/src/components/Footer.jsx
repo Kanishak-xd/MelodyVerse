@@ -7,7 +7,8 @@ const Footer = () => {
 
     return (
         <footer className="border-t" style={{
-            backgroundColor: 'var(--theme-bg-secondary)',
+            backgroundColor: 'var(--theme-bg-primary)',
+
             borderColor: 'var(--theme-border-primary)'
         }}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
