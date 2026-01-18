@@ -1,5 +1,5 @@
 import React from 'react';
-import { MenuIcon, SearchIcon, LogOut, User as UserIcon } from 'lucide-react';
+import { MenuIcon, SearchIcon, LogOut, User as UserIcon, Settings } from 'lucide-react';
 import { Sheet, SheetContent, SheetFooter } from '@/components/sheet';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -95,6 +95,18 @@ export function Header() {
 							<SearchIcon className="size-4" aria-hidden="true" />
 						</Button>
 					</SearchModal>
+
+					{isAuthenticated && (
+						<Link to="/settings">
+							<Button
+								size="icon"
+								aria-label="Settings"
+								className="size-9 cursor-pointer hover:bg-neutral-200 p-0">
+								<Settings className="size-4" aria-hidden="true" />
+							</Button>
+						</Link>
+					)}
+
 					<Sheet open={open} onOpenChange={setOpen}>
 						<Button
 							size="icon"
