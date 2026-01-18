@@ -42,48 +42,63 @@ export const SignInPage = ({
                 className="animate-element animate-delay-100 text-4xl md:text-5xl font-semibold leading-tight">{title}</h1>
               <p className="animate-element animate-delay-200 text-muted-foreground">{description}</p>
 
-              <form className="space-y-5" onSubmit={onSignIn}>
+              <form className="space-y-5" onSubmit={onSignIn} aria-label={isSignup ? "Sign up form" : "Sign in form"}>
                 <div className="animate-element animate-delay-300">
-                  <label className="text-sm font-medium text-gray-500">Email Address</label>
+                  <label htmlFor="email" className="text-sm font-medium text-gray-500">Email Address</label>
                   <GlassInputWrapper>
                     <input
+                      id="email"
                       name="email"
                       type="email"
-                      placeholder="Enter your email address"
+                      required
+                      autoComplete="email"
+                      aria-required="true"
+                      aria-label="Email address"
+                      placeholder="Enter your email"
                       className="w-full bg-transparent text-sm p-4 rounded-2xl focus:outline-none" />
                   </GlassInputWrapper>
                 </div>
 
                 {isSignup && (
                   <div className="animate-element animate-delay-350">
-                    <label className="text-sm font-medium text-gray-500">Username (optional)</label>
+                    <label htmlFor="username" className="text-sm font-medium text-gray-500">Username (optional)</label>
                     <GlassInputWrapper>
                       <input
+                        id="username"
                         name="username"
                         type="text"
+                        autoComplete="username"
+                        aria-label="Username (optional)"
                         placeholder="Choose a username"
-                        className="w-full bg-transparent text-sm p-4 rounded-2xl focus:outline-none" />
+                        className="w-full bg-transparent text-sm p-4 rounded-2xl" />
                     </GlassInputWrapper>
                   </div>
                 )}
 
                 <div className="animate-element animate-delay-400">
-                  <label className="text-sm font-medium text-gray-500">Password</label>
+                  <label htmlFor="password" className="text-sm font-medium text-gray-500">Password</label>
                   <GlassInputWrapper>
                     <div className="relative">
                       <input
+                        id="password"
                         name="password"
                         type={showPassword ? 'text' : 'password'}
+                        required
+                        autoComplete={isSignup ? 'new-password' : 'current-password'}
+                        aria-required="true"
+                        aria-label="Password"
                         placeholder="Enter your password"
                         onChange={isSignup ? onPasswordChange : undefined}
                         className="w-full bg-transparent text-sm p-4 pr-12 rounded-2xl focus:outline-none" />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        aria-pressed={showPassword}
                         className="absolute inset-y-0 right-3 flex items-center">
                         {showPassword ? <EyeOff
-                          className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" /> : <Eye
-                          className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" />}
+                          className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" aria-hidden="true" /> : <Eye
+                          className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" aria-hidden="true" />}
                       </button>
                     </div>
                   </GlassInputWrapper>
@@ -94,21 +109,28 @@ export const SignInPage = ({
 
                 {isSignup && (
                   <div className="animate-element animate-delay-450">
-                    <label className="text-sm font-medium text-gray-500">Confirm Password</label>
+                    <label htmlFor="confirmPassword" className="text-sm font-medium text-gray-500">Confirm Password</label>
                     <GlassInputWrapper>
                       <div className="relative">
                         <input
+                          id="confirmPassword"
                           name="confirmPassword"
                           type={showConfirmPassword ? 'text' : 'password'}
+                          required
+                          autoComplete="new-password"
+                          aria-required="true"
+                          aria-label="Confirm password"
                           placeholder="Re-enter your password"
                           className="w-full bg-transparent text-sm p-4 pr-12 rounded-2xl focus:outline-none" />
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                          aria-pressed={showConfirmPassword}
                           className="absolute inset-y-0 right-3 flex items-center">
                           {showConfirmPassword ? <EyeOff
-                            className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" /> : <Eye
-                            className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" />}
+                            className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" aria-hidden="true" /> : <Eye
+                            className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" aria-hidden="true" />}
                         </button>
                       </div>
                     </GlassInputWrapper>
@@ -136,6 +158,8 @@ export const SignInPage = ({
                         type="checkbox"
                         name="terms"
                         required
+                        aria-required="true"
+                        aria-label="I agree to the Terms and Conditions and Privacy Policy"
                         className="mt-1 h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500 cursor-pointer"
                       />
                       <span className="text-sm text-gray-600">

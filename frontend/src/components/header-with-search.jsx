@@ -34,8 +34,11 @@ export function Header() {
 			className={cn(
 				'sticky top-0 z-50 w-full border-b border-b-neutral-200 backdrop-blur-lg', 'bg-background/95 supports-[backdrop-filter]:bg-background/80')}>
 			<nav
+				role="navigation"
+				aria-label="Main navigation"
 				className="mx-auto flex h-14 w-full max-w-8xl items-center justify-between px-2! sm:px-4!">
 				<Link to="/"
+					aria-label="MelodyVerse home"
 					className="hover:bg-accent flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 duration-100">
 					<p className="text-lg font-bold">MelodyVerse</p>
 				</Link>
@@ -62,8 +65,9 @@ export function Header() {
 								variant="outline"
 								size="sm"
 								onClick={handleLogout}
+								aria-label="Log out of your account"
 								className="flex py-4.25 items-center gap-2 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer">
-								<LogOut className="h-4 w-4" />
+								<LogOut className="h-4 w-4" aria-hidden="true" />
 								Logout
 							</Button>
 						</div>
@@ -84,10 +88,11 @@ export function Header() {
 					)}
 					<SearchModal data={blogs}>
 						<Button variant="outline"
+							aria-label="Search"
 							className="relative size-9 cursor-pointer hover:bg-neutral-200 p-0 md:border-neutral-200 xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1">
 							<span className="hidden xl:inline-flex">Search...</span>
 							<span className="sr-only">Search</span>
-							<SearchIcon className="size-4" />
+							<SearchIcon className="size-4" aria-hidden="true" />
 						</Button>
 					</SearchModal>
 					<Sheet open={open} onOpenChange={setOpen}>
@@ -95,8 +100,10 @@ export function Header() {
 							size="icon"
 							variant="outline"
 							onClick={() => setOpen(!open)}
+							aria-label={open ? "Close menu" : "Open menu"}
+							aria-expanded={open}
 							className="lg:hidden">
-							<MenuIcon className="size-4" />
+							<MenuIcon className="size-4" aria-hidden="true" />
 						</Button>
 						<SheetContent
 							className="bg-background/95 supports-[backdrop-filter]:bg-background/80 gap-0 backdrop-blur-lg border-r-gray-200"

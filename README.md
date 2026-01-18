@@ -1,319 +1,355 @@
-# MelodyVerse – Full Stack Authentication Application
+# MelodyVerse
 
-A modern, secure full-stack authentication system for a music streaming service built with React.js, Node.js, MongoDB, and JWT authentication.
+A modern, full-stack music streaming authentication system built with React.js, Express.js, MongoDB, and Cloudinary integration.
 
-![MelodyVerse](./dgbd.jpg)
+---
 
-## 🎵 Features
+## Features
 
-- **Secure Authentication**: JWT-based authentication with bcrypt password hashing
-- **Modern UI**: Beautiful, responsive design with TailwindCSS v4.1
-- **Light/Dark Mode**: Theme toggle with persistent preferences
-- **Form Validation**: Comprehensive client-side and server-side validation
-- **Password Security**: Password strength indicator and visibility toggle
-- **Remember Me**: Optional persistent login
-- **Accessibility**: ARIA labels, keyboard navigation, and focus states
-- **Protected Routes**: Frontend route guards for authenticated users
-- **Mobile Responsive**: Optimized for desktop, tablet, and mobile devices
+### Authentication & Authorization
+- **User Registration** with email, password, and optional username
+- **User Login** with JWT token-based authentication
+- **Auto-login** after successful signup
+- **Persistent Sessions** using localStorage
+- **Secure Password Hashing** with bcrypt
+- **JWT Token Management** with 7-day expiration
+- **Protected Routes** with authentication middleware
 
-## 🛠️ Technology Stack
+### User Profile Management
+- **Profile Picture Upload** to Cloudinary
+- **Image Cropping** with react-easy-crop
+- **Avatar Display** in navigation bar
+- **Username or Email Display** based on availability
+- **Logout Functionality** with session cleanup
+
+### Form Validation & UX
+- **Real-time Password Strength Indicator**
+- **Email Format Validation**
+- **Password Confirmation** matching
+- **Terms and Conditions Checkbox** (required)
+- **Password Visibility Toggle**
+- **Loading States** with spinner overlay
+- **Success Notifications** with auto-dismiss
+- **Error Messages** with ARIA live regions
+
+### Accessibility (WCAG 2.1 AA Compliant)
+- **Comprehensive ARIA Attributes** (15+ attributes)
+- **Keyboard Navigation** (Tab, Enter, Escape)
+- **Visible Focus Indicators** with purple outline
+- **Screen Reader Support** with proper labels
+- **Skip to Main Content** link
+
+### UI/UX Design
+- **Responsive Design** (Mobile, Tablet, Desktop)
+- **Modern Glassmorphism** effects
+- **Tailwind CSS v4.1** styling
+- **shadcn/ui Components**
+- **Smooth Animations** and transitions
+
+### Security & Best Practices
+- **Rate Limiting** to prevent brute force attacks
+- **Input Sanitization** with express-validator
+- **XSS Protection** with proper escaping
+- **CORS Configuration** for API security
+- **Environment Variables** for sensitive data
+- **Password Strength Requirements** (min 6 characters)
+
+---
+
+## Tech Stack
+
+### Frontend
+- **React.js** (v19.2) - UI library
+- **Vite** - Build tool and dev server
+- **Tailwind CSS v4.1** - Utility-first CSS framework
+- **React Router** - Client-side routing
+- **Axios** - HTTP client
+- **shadcn/ui** - UI component library
+- **react-easy-crop** - Image cropping
+- **Lucide React** - Icon library
 
 ### Backend
 - **Node.js** - Runtime environment
 - **Express.js** - Web framework
-- **MongoDB** - Database with Mongoose ODM
+- **MongoDB** - NoSQL database
+- **Mongoose** - ODM for MongoDB
 - **JWT** - Token-based authentication
 - **bcrypt** - Password hashing
-- **express-validator** - Input validation and sanitization
-- **express-rate-limit** - API rate limiting
-- **CORS** - Cross-origin resource sharing
-
-### Frontend
-- **React.js** - UI library (JavaScript only)
-- **React Router** - Client-side routing
-- **TailwindCSS v4.1** - Utility-first CSS framework
-- **Axios** - HTTP client
-- **Vite** - Build tool and dev server
-
-## 📁 Project Structure
-
-```
-MelodyVerse/
-├── backend/
-│   ├── config/
-│   │   └── database.js          # MongoDB connection
-│   ├── controllers/
-│   │   └── authController.js    # Authentication logic
-│   ├── middleware/
-│   │   └── authMiddleware.js    # JWT verification
-│   ├── models/
-│   │   └── User.js              # User schema
-│   ├── routes/
-│   │   └── authRoutes.js        # Auth endpoints
-│   ├── .env.example             # Environment variables template
-│   ├── server.js                # Express server
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Navbar.jsx       # Navigation bar
-│   │   │   ├── Footer.jsx       # Footer component
-│   │   │   └── ProtectedRoute.jsx # Route guard
-│   │   ├── context/
-│   │   │   └── AuthContext.jsx  # Global auth state
-│   │   ├── pages/
-│   │   │   ├── Homepage.jsx     # Landing page
-│   │   │   ├── Login.jsx        # Login page
-│   │   │   └── Signup.jsx       # Signup page
-│   │   ├── utils/
-│   │   │   ├── api.js           # Axios instance
-│   │   │   └── validation.js    # Validation helpers
-│   │   ├── App.jsx              # Main app component
-│   │   ├── main.jsx             # Entry point
-│   │   └── index.css            # Global styles
-│   ├── .env.example             # Environment variables template
-│   ├── vite.config.js           # Vite configuration
-│   └── package.json
-├── .gitignore
-└── README.md
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (v16 or higher)
-- MongoDB (local or Atlas)
-- npm or yarn
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd MelodyVerse
-   ```
-
-2. **Setup Backend**
-   ```bash
-   cd backend
-   npm install
-   
-   # Create .env file from example
-   cp .env.example .env
-   
-   # Edit .env with your MongoDB URI and JWT secret
-   # MONGODB_URI=mongodb://localhost:27017/melodyverse
-   # JWT_SECRET=your_secret_key_here
-   # PORT=5000
-   ```
-
-3. **Setup Frontend**
-   ```bash
-   cd ../frontend
-   npm install
-   
-   # Create .env file from example
-   cp .env.example .env
-   
-   # Edit .env with your API URL
-   # VITE_API_URL=http://localhost:5000/api
-   ```
-
-4. **Start MongoDB**
-   ```bash
-   # If using local MongoDB
-   mongod
-   ```
-
-5. **Run the Application**
-   
-   **Terminal 1 - Backend:**
-   ```bash
-   cd backend
-   npm run dev
-   # Server runs on http://localhost:5000
-   ```
-   
-   **Terminal 2 - Frontend:**
-   ```bash
-   cd frontend
-   npm run dev
-   # App runs on http://localhost:5173
-   ```
-
-6. **Access the Application**
-   - Open your browser and navigate to `http://localhost:5173`
-
-## 📡 API Endpoints
-
-### Authentication
-
-#### POST `/api/auth/signup`
-Register a new user.
-
-**Request Body:**
-```json
-{
-  "email": "user@example.com",
-  "password": "SecurePass123",
-  "username": "johndoe",           // Optional
-  "profilePicture": "https://..."  // Optional
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "User registered successfully",
-  "token": "jwt_token_here",
-  "user": {
-    "id": "user_id",
-    "email": "user@example.com",
-    "username": "johndoe",
-    "profilePicture": "https://..."
-  }
-}
-```
-
-#### POST `/api/auth/login`
-Authenticate a user.
-
-**Request Body:**
-```json
-{
-  "email": "user@example.com",
-  "password": "SecurePass123"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Login successful",
-  "token": "jwt_token_here",
-  "user": {
-    "id": "user_id",
-    "email": "user@example.com",
-    "username": "johndoe",
-    "profilePicture": "https://..."
-  }
-}
-```
-
-### Protected Routes
-
-To access protected routes, include the JWT token in the Authorization header:
-
-```
-Authorization: Bearer <your_jwt_token>
-```
-
-## 🔒 Security Features
-
-- **Password Hashing**: Passwords are hashed using bcrypt with salt rounds
-- **JWT Authentication**: Secure token-based authentication with 7-day expiration
-- **Input Validation**: Server-side validation using express-validator
-- **Input Sanitization**: XSS and NoSQL injection prevention
-- **Rate Limiting**: API rate limiting to prevent abuse
-- **CORS Protection**: Configured CORS for allowed origins
-- **Environment Variables**: Sensitive data stored in .env files
-
-## ♿ Accessibility Features
-
-- **ARIA Labels**: All interactive elements have proper ARIA labels
-- **Keyboard Navigation**: Full keyboard support for navigation
-- **Focus States**: Visible focus indicators on all interactive elements
-- **Screen Reader Support**: Semantic HTML and ARIA attributes
-- **Error Messages**: Accessible error and success messages
-- **Form Validation**: Clear, descriptive validation messages
-
-## 🎨 Design & Styling
-
-The application uses a soft pastel color palette inspired by modern design trends:
-
-- **Mint Green** (#a8e6cf) - Fresh and calming
-- **Peach** (#ffd3b6) - Warm and inviting
-- **Lavender** (#d4c5f9) - Creative and soothing
-- **Sky Blue** (#b8e0f6) - Trustworthy and peaceful
-- **Coral** (#ffaaa5) - Energetic and friendly
-
-**Fonts:**
-- Body: Source Sans Pro
-- Headings: Roboto
-
-## 🧪 Testing
-
-### Manual Testing Checklist
-
-- [ ] User can sign up with valid credentials
-- [ ] User receives validation errors for invalid inputs
-- [ ] User can log in with correct credentials
-- [ ] User cannot log in with incorrect credentials
-- [ ] JWT token is stored in localStorage
-- [ ] User can access protected routes when authenticated
-- [ ] User is redirected to login when accessing protected routes unauthenticated
-- [ ] User can log out successfully
-- [ ] Theme toggle works and persists
-- [ ] Remember Me functionality works
-- [ ] Forgot Password UI displays (mocked)
-- [ ] Password visibility toggle works
-- [ ] Password strength indicator updates correctly
-- [ ] Responsive design works on mobile, tablet, and desktop
-- [ ] Dark mode works correctly
-- [ ] Keyboard navigation works throughout the app
-- [ ] Focus states are visible
-
-## 📝 Environment Variables
-
-### Backend (.env)
-
-```env
-MONGODB_URI=mongodb://localhost:27017/melodyverse
-JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
-PORT=5000
-NODE_ENV=development
-CORS_ORIGIN=http://localhost:5173
-```
-
-### Frontend (.env)
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-## 🤝 Contributing
-
-This project was created as a Full Stack Developer assignment. Contributions are welcome!
-
-## 📄 License
-
-This project is licensed under the ISC License.
-
-## 👨‍💻 Author
-
-Created as a Full Stack Developer assignment demonstrating:
-- Clean code architecture
-- Security best practices
-- Modern UI/UX design
-- Accessibility standards
-- Professional Git workflow
-
-## 🎯 Evaluation Criteria Met
-
-✅ **Authentication Correctness**: JWT-based auth with bcrypt hashing  
-✅ **Code Quality**: Clean, modular, well-documented code  
-✅ **Best Practices**: Input validation, error handling, security measures  
-✅ **UI/UX Quality**: Modern, responsive, accessible design  
-✅ **Accessibility**: ARIA labels, keyboard navigation, focus states  
-✅ **Git History**: Meaningful, incremental commits
-
-## 📞 Support
-
-For issues or questions, please open an issue in the repository.
+- **express-validator** - Input validation
+- **express-rate-limit** - Rate limiting
+- **Cloudinary** - Image storage CDN
+- **Multer** - File upload handling
 
 ---
 
-**Built with ❤️ for music lovers everywhere**
+## Screenshots
+
+### Homepage
+![Homepage](./screenshots/homepage.png)
+
+### Signup Page
+![Signup Page](./screenshots/signup.png)
+
+### Login Page
+![Login Page](./screenshots/login.png)
+
+### Navigation - Mobile Menu
+![Mobile Menu](./screenshots/mobile-menu.png)
+
+### Keyboard Navigation
+![Keyboard Focus](./screenshots/keyboard-focus.png)
+
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (v16 or higher)
+- **npm**
+- **MongoDB** (Compass or Atlas)
+- **Cloudinary Account** (for image uploads)
+
+---
+
+## Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Kanishak-xd/melodyverse.git
+cd melodyverse
+```
+
+### 2. Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 3. Install Frontend Dependencies
+
+```bash
+cd ../frontend
+npm install
+```
+
+---
+
+## Environment Variables
+
+### Backend (.env)
+
+Create a `.env` file in the `backend` directory:
+
+```env
+# MongoDB Connection
+MONGODB_URI=mongodb://localhost:27017/melodyverse
+# Or use MongoDB Atlas:
+# MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/melodyverse
+
+# JWT Secret (change this to a random string in production)
+JWT_SECRET=your_super_secret_jwt_key_here_change_in_production
+
+# Server Configuration
+PORT=5000
+NODE_ENV=development
+
+# CORS Configuration
+CORS_ORIGIN=http://localhost:5173
+
+# Cloudinary Configuration
+# Get these from https://cloudinary.com/console
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key_here
+CLOUDINARY_API_SECRET=your_api_secret_here
+```
+
+### Frontend
+
+No environment variables needed for the frontend. API URL is configured in `src/utils/api.js`.
+
+---
+
+## Running the Application
+
+### Development Mode
+
+#### 1. Start MongoDB (if running locally)
+
+```bash
+mongod
+```
+
+#### 2. Start Backend Server
+
+```bash
+cd backend
+npm run dev
+```
+
+Backend will run on `http://localhost:5000`
+
+#### 3. Start Frontend Development Server
+
+```bash
+cd frontend
+npm run dev
+```
+
+Frontend will run on `http://localhost:5173`
+
+### Production Build
+
+#### Build Frontend
+
+```bash
+cd frontend
+npm run build
+```
+
+#### Start Backend in Production
+
+```bash
+cd backend
+NODE_ENV=production node server.js
+```
+
+---
+
+## API Endpoints
+
+### Authentication
+
+#### POST /api/auth/signup
+Register a new user
+
+#### POST /api/auth/login
+Authenticate a user
+
+### File Upload
+
+#### POST /api/upload/profile-picture
+Upload profile picture to Cloudinary
+
+---
+
+## Accessibility Features
+
+MelodyVerse is built with accessibility as a priority, meeting **WCAG 2.1 AA** standards:
+
+### ARIA Attributes
+- `aria-label` on all form inputs and buttons
+- `aria-required` on required fields
+- `aria-invalid` for error states
+- `aria-live` regions for dynamic content
+- `aria-pressed` for toggle buttons
+- `aria-expanded` for menu states
+- `role` attributes (alert, status, navigation)
+
+### Keyboard Navigation
+- Full keyboard accessibility with Tab/Shift+Tab
+- Enter/Space to activate buttons
+- Escape to close modals
+- Visible focus indicators (purple outline)
+- Logical tab order
+
+### Screen Reader Support
+- Proper label associations
+- Descriptive button text
+- Error announcements
+- Success message announcements
+- Hidden decorative icons
+
+### Visual Accessibility
+- High contrast ratios
+- Clear focus indicators
+- Responsive text sizing
+- Skip to main content link
+
+---
+
+## Security Features
+
+### Password Security
+- Bcrypt hashing with salt rounds
+- Minimum 6 character requirement
+- Password strength indicator
+- Secure password storage
+
+### Authentication
+- JWT token-based auth
+- 7-day token expiration
+- Protected API routes
+
+### Input Validation
+- Email format validation
+- Password strength validation
+- Server-side validation with express-validator
+- XSS protection
+
+### Rate Limiting
+- 100 requests per 15 minutes per IP
+- Prevents brute force attacks
+- Configurable limits
+
+---
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Acknowledgments
+
+- [shadcn/ui](https://ui.shadcn.com/) for beautiful UI components
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Cloudinary](https://cloudinary.com/) for image hosting
+- [MongoDB](https://www.mongodb.com/) for database
+- [Express.js](https://expressjs.com/) for backend framework
+- [21st.dev - Header Component](https://21st.dev/efferd/header-1/default) for navbar inspiration
+- [21st.dev - Sign In Component](https://21st.dev/easemize/sign-in/default) for authentication form design
+- [21st.dev - Footer Component](https://21st.dev/shadcnblockscom/footer-7/default) for footer layout
+
+---
+
+## Assignment Completion
+
+This project was created as part of a full-stack authentication assignment with the following requirements:
+
+### Completed Requirements
+
+- [x] Node.js and Express.js setup
+- [x] MongoDB database integration
+- [x] JWT authentication
+- [x] POST /signup endpoint with validation
+- [x] POST /login endpoint
+- [x] Password hashing with bcrypt
+- [x] Input validation and sanitization
+- [x] Rate limiting
+- [x] Environment variables
+- [x] Error handling
+- [x] React.js with Vite
+- [x] Tailwind CSS styling
+- [x] Login screen with validation
+- [x] Signup screen with validation
+- [x] Password strength indicator
+- [x] Password visibility toggle
+- [x] Terms and conditions checkbox
+- [x] Responsive design
+- [x] Error and success messages
+- [x] Profile picture upload
+- [x] Auto-login after signup
+- [x] Accessibility features (ARIA, keyboard navigation)
+- [x] Profile picture upload to Cloudinary
+- [x] Live password strength indicator
+- [x] Animations and transitions
+- [x] Skip to main content link
+- [x] Success notification modal
+- [x] Mobile-responsive design
+
+---
+
+Made with ❤️ by Kanishak

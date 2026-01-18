@@ -18,7 +18,11 @@ export function SuccessNotification({ visible, onClose, email }) {
     if (!visible) return null;
 
     return (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-5 w-full max-w-md px-4">
+        <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-5 w-full max-w-md px-4">
             <Card
                 className="w-full shadow-2xl rounded-2xl border-2 border-gray-200 bg-white">
                 <CardContent className="p-5">
@@ -34,6 +38,7 @@ export function SuccessNotification({ visible, onClose, email }) {
                             <Button
                                 size="sm"
                                 onClick={onClose}
+                                aria-label="Close notification"
                                 className={cn("rounded-lg px-6 py-2 text-white", "bg-neutral-800 hover:bg-neutral-700 cursor-pointer")}>
                                 Got it!
                             </Button>

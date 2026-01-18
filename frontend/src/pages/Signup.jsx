@@ -143,7 +143,10 @@ export default function Signup() {
             )}
 
             {error && (
-                <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-red-500/10 border border-red-500 text-red-700 dark:text-red-400 px-6 py-3 rounded-lg">
+                <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-red-500/10 border border-red-500 text-red-700 dark:text-red-400 px-6 py-3 rounded-lg">
                     {error}
                 </div>
             )}

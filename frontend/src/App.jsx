@@ -12,8 +12,11 @@ function App() {
     <AuthProvider>
       <Router>
         <div className="flex flex-col min-h-screen">
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
           <Header />
-          <main className="grow">
+          <main id="main-content" className="grow">
             <Routes>
               <Route path="/" element={<Homepage />} />
               <Route path="/login" element={<Login />} />
