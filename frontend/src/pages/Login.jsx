@@ -33,7 +33,7 @@ export default function Login() {
             const response = await api.post('/auth/login', { email, password });
 
             if (response.data.success) {
-                login(response.data.token, response.data.user);
+                login(response.data.user, response.data.token);
                 navigate('/');
             }
         } catch (err) {
@@ -58,26 +58,11 @@ export default function Login() {
             )}
             <SignInPage
                 title={
-                    <span className="font-light text-foreground tracking-tighter">
-                        Welcome to <span className="font-bold bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">MelodyVerse</span>
+                    <span className="font-light text-foreground">
+                        Welcome to <span className="font-bold text-violet-400">MelodyVerse</span>
                     </span>
                 }
                 description="Sign in to access your music library and playlists"
-                heroImageSrc="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&auto=format&fit=crop"
-                testimonials={[
-                    {
-                        name: 'Sarah Johnson',
-                        handle: '@sarahj',
-                        text: 'Best music streaming experience ever! 🎵',
-                        avatarSrc: 'https://i.pravatar.cc/150?img=1'
-                    },
-                    {
-                        name: 'Mike Chen',
-                        handle: '@mikechen',
-                        text: 'Love the curated playlists and recommendations!',
-                        avatarSrc: 'https://i.pravatar.cc/150?img=2'
-                    }
-                ]}
                 onSignIn={handleSignIn}
                 onResetPassword={handleResetPassword}
                 onCreateAccount={handleCreateAccount}

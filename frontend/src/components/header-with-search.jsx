@@ -1,13 +1,22 @@
 import React from 'react';
-import { MenuIcon, SearchIcon } from 'lucide-react';
+import { MenuIcon, SearchIcon, LogOut, User as UserIcon } from 'lucide-react';
 import { Sheet, SheetContent, SheetFooter } from '@/components/sheet';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { SearchModal } from '@/components/search-modal';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/context/AuthContext';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export function Header() {
 	const [open, setOpen] = React.useState(false);
+	const { user, isAuthenticated, logout } = useAuth();
+	const navigate = useNavigate();
+
+	const handleLogout = () => {
+		logout();
+		navigate('/login');
+	};
 
 	const links = [
 		{
@@ -23,7 +32,7 @@ export function Header() {
 	return (
 		<header
 			className={cn(
-				'sticky top-0 z-50 w-full border-b backdrop-blur-lg', 'bg-background/95 supports-[backdrop-filter]:bg-background/80')}>
+				'sticky top-0 z-50 w-full border-b border-b-neutral-200 backdrop-blur-lg', 'bg-background/95 supports-[backdrop-filter]:bg-background/80')}>
 			<nav
 				className="mx-auto flex h-14 w-full max-w-8xl items-center justify-between px-2! sm:px-4!">
 				<Link to="/"
@@ -31,22 +40,51 @@ export function Header() {
 					<p className="text-lg font-bold">MelodyVerse</p>
 				</Link>
 				<div className="flex items-center gap-2 sm:gap-4 xl:gap-6">
-					<div className="hidden items-center gap-6 lg:flex">
-						{links.map((link) => (
-							<a className={buttonVariants({ variant: 'ghost' }) + " hover:bg-neutral-200"} href={link.href}>
-								{link.label}
-							</a>
-						))}
-						<Button asChild className="hover:bg-neutral-200 cursor-pointer">
-							<Link to="/signup">Sign up</Link>
-						</Button>
-						<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer">
-							<Link to="/login">Log in</Link>
-						</Button>
-					</div>
+					{isAuthenticated ? (
+						<div className="hidden lg:flex items-center gap-3">
+							{links.map((link) => (
+								<a className={buttonVariants({ variant: 'ghost' }) + " hover:bg-neutral-200"} href={link.href}>
+									{link.label}
+								</a>
+							))}
+							<div className="flex items-center gap-2 px-3 py-1.5">
+								<Avatar className="h-7 w-7">
+									<AvatarImage src={user?.profilePicture} alt={user?.username || user?.email} />
+									<AvatarFallback className="bg-gray-200">
+										<UserIcon className="h-4 w-4 text-gray-400" />
+									</AvatarFallback>
+								</Avatar>
+								<span className="text-sm font-medium text-gray-900">
+									{user?.username || user?.email}
+								</span>
+							</div>
+							<Button
+								variant="outline"
+								size="sm"
+								onClick={handleLogout}
+								className="flex py-4.25 items-center gap-2 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer">
+								<LogOut className="h-4 w-4" />
+								Logout
+							</Button>
+						</div>
+					) : (
+						<div className="hidden items-center gap-6 lg:flex">
+							{links.map((link) => (
+								<a className={buttonVariants({ variant: 'ghost' }) + " hover:bg-neutral-200"} href={link.href}>
+									{link.label}
+								</a>
+							))}
+							<Button asChild className="hover:bg-neutral-200 cursor-pointer">
+								<Link to="/signup">Sign up</Link>
+							</Button>
+							<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer">
+								<Link to="/login">Log in</Link>
+							</Button>
+						</div>
+					)}
 					<SearchModal data={blogs}>
 						<Button variant="outline"
-							className="relative size-9 cursor-pointer hover:bg-neutral-200 p-0 md:border xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1">
+							className="relative size-9 cursor-pointer hover:bg-neutral-200 p-0 md:border-neutral-200 xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1">
 							<span className="hidden xl:inline-flex">Search...</span>
 							<span className="sr-only">Search</span>
 							<SearchIcon className="size-4" />
@@ -61,7 +99,7 @@ export function Header() {
 							<MenuIcon className="size-4" />
 						</Button>
 						<SheetContent
-							className="bg-background/95 supports-[backdrop-filter]:bg-background/80 gap-0 backdrop-blur-lg"
+							className="bg-background/95 supports-[backdrop-filter]:bg-background/80 gap-0 backdrop-blur-lg border-r-gray-200"
 							showClose={false}
 							side="left">
 							<div className="grid gap-y-2 overflow-y-auto px-4 pt-12 pb-5">
@@ -76,13 +114,43 @@ export function Header() {
 									</a>
 								))}
 							</div>
-							<SheetFooter>
-								<Button asChild className="hover:bg-neutral-200 cursor-pointer border-black border-1">
-									<Link to="/signup">Sign up</Link>
-								</Button>
-								<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer">
-									<Link to="/login">Log in</Link>
-								</Button>
+							<SheetFooter className="border-t border-gray-200">
+								{isAuthenticated ? (
+									<div className="flex flex-col gap-3 w-full">
+										<div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200">
+											<Avatar className="h-10 w-10">
+												<AvatarImage src={user?.profilePicture} alt={user?.username || user?.email} />
+												<AvatarFallback className="bg-gray-200">
+													<UserIcon className="h-5 w-5 text-gray-400" />
+												</AvatarFallback>
+											</Avatar>
+											<div className="flex-1">
+												<p className="text-sm font-medium text-gray-900">
+													{user?.username || user?.email}
+												</p>
+												<p className="text-xs text-gray-500">
+													{user?.email}
+												</p>
+											</div>
+										</div>
+										<Button
+											variant="outline"
+											onClick={handleLogout}
+											className="w-full flex items-center justify-center gap-2 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer">
+											<LogOut className="h-4 w-4" />
+											Logout
+										</Button>
+									</div>
+								) : (
+									<>
+										<Button asChild className="hover:bg-neutral-300 cursor-pointer border-neutral-200 shadow-md border" onClick={() => setOpen(false)}>
+											<Link to="/signup">Sign up</Link>
+										</Button>
+										<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer" onClick={() => setOpen(false)}>
+											<Link to="/login">Log in</Link>
+										</Button>
+									</>
+								)}
 							</SheetFooter>
 						</SheetContent>
 					</Sheet>
