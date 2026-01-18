@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SuccessNotification } from '@/components/success-notification';
+import { useTheme } from '@/context/ThemeContext';
 
 const Homepage = () => {
     const location = useLocation();
+    const { theme } = useTheme();
     const [showWelcome, setShowWelcome] = useState(false);
     const [userEmail, setUserEmail] = useState('');
 
@@ -17,7 +19,9 @@ const Homepage = () => {
     }, [location]);
 
     return (
-        <div className="min-h-screen flex items-center justify-center">
+        <div
+            className="min-h-screen flex items-center justify-center"
+            style={{ backgroundColor: 'var(--theme-bg-primary)' }}>
             <SuccessNotification
                 visible={showWelcome}
                 onClose={() => setShowWelcome(false)}
@@ -25,8 +29,8 @@ const Homepage = () => {
             />
 
             <div className="text-center">
-                <h1 className="text-5xl font-bold mb-4">Welcome to MelodyVerse</h1>
-                <p className="text-xl text-gray-600 dark:text-gray-300">
+                <h1 className="text-5xl font-bold mb-4" style={{ color: 'var(--theme-text-primary)' }}>Welcome to MelodyVerse</h1>
+                <p className="text-xl" style={{ color: 'var(--theme-text-secondary)' }}>
                     Your music streaming journey starts here
                 </p>
             </div>

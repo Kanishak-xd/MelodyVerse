@@ -6,11 +6,13 @@ import { cn } from '@/lib/utils';
 import { SearchModal } from '@/components/search-modal';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/context/ThemeContext';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export function Header() {
 	const [open, setOpen] = React.useState(false);
 	const { user, isAuthenticated, logout } = useAuth();
+	const { theme } = useTheme();
 	const navigate = useNavigate();
 
 	const handleLogout = () => {
@@ -32,7 +34,12 @@ export function Header() {
 	return (
 		<header
 			className={cn(
-				'sticky top-0 z-50 w-full border-b border-b-neutral-200 backdrop-blur-lg', 'bg-background/95 supports-[backdrop-filter]:bg-background/80')}>
+				'sticky top-0 z-50 w-full border-b backdrop-blur-lg')}
+			style={{
+				backgroundColor: 'var(--theme-bg-secondary)',
+				borderColor: 'var(--theme-border-primary)',
+				opacity: 0.95
+			}}>
 			<nav
 				role="navigation"
 				aria-label="Main navigation"
@@ -40,24 +47,27 @@ export function Header() {
 				<Link to="/"
 					aria-label="MelodyVerse home"
 					className="hover:bg-accent flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 duration-100">
-					<p className="text-lg font-bold">MelodyVerse</p>
+					<p className="text-lg font-bold" style={{ color: 'var(--theme-text-primary)' }}>MelodyVerse</p>
 				</Link>
 				<div className="flex items-center gap-2 sm:gap-4 xl:gap-6">
 					{isAuthenticated ? (
 						<div className="hidden lg:flex items-center gap-3">
 							{links.map((link) => (
-								<a className={buttonVariants({ variant: 'ghost' }) + " hover:bg-neutral-200"} href={link.href}>
+								<a
+									className={buttonVariants({ variant: 'ghost' })}
+									style={{ color: 'var(--theme-text-primary)' }}
+									href={link.href}>
 									{link.label}
 								</a>
 							))}
 							<div className="flex items-center gap-2 px-3 py-1.5">
 								<Avatar className="h-7 w-7">
 									<AvatarImage src={user?.profilePicture} alt={user?.username || user?.email} />
-									<AvatarFallback className="bg-gray-200">
-										<UserIcon className="h-4 w-4 text-gray-400" />
+									<AvatarFallback style={{ backgroundColor: 'var(--theme-avatar-bg)' }}>
+										<UserIcon className="h-4 w-4" style={{ color: 'var(--theme-avatar-icon)' }} />
 									</AvatarFallback>
 								</Avatar>
-								<span className="text-sm font-medium text-gray-900">
+								<span className="text-sm font-medium" style={{ color: 'var(--theme-text-primary)' }}>
 									{user?.username || user?.email}
 								</span>
 							</div>
@@ -66,7 +76,12 @@ export function Header() {
 								size="sm"
 								onClick={handleLogout}
 								aria-label="Log out of your account"
-								className="flex py-4.25 items-center gap-2 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer">
+								style={{
+									backgroundColor: 'var(--theme-button-bg)',
+									borderColor: 'var(--theme-button-border)',
+									color: 'var(--theme-button-text)'
+								}}
+								className="flex py-4.25 items-center gap-2 cursor-pointer theme-button-hover">
 								<LogOut className="h-4 w-4" aria-hidden="true" />
 								Logout
 							</Button>
@@ -74,11 +89,20 @@ export function Header() {
 					) : (
 						<div className="hidden items-center gap-6 lg:flex">
 							{links.map((link) => (
-								<a className={buttonVariants({ variant: 'ghost' }) + " hover:bg-neutral-200"} href={link.href}>
+								<a
+									className={buttonVariants({ variant: 'ghost' })}
+									style={{ color: 'var(--theme-text-primary)' }}
+									href={link.href}>
 									{link.label}
 								</a>
 							))}
-							<Button asChild className="hover:bg-neutral-200 cursor-pointer">
+							<Button asChild
+								style={{
+									backgroundColor: 'var(--theme-button-bg)',
+									borderColor: 'var(--theme-button-border)',
+									color: 'var(--theme-button-text)'
+								}}
+								className="cursor-pointer theme-button-hover">
 								<Link to="/signup">Sign up</Link>
 							</Button>
 							<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer">
@@ -89,7 +113,12 @@ export function Header() {
 					<SearchModal data={blogs}>
 						<Button variant="outline"
 							aria-label="Search"
-							className="relative size-9 cursor-pointer hover:bg-neutral-200 p-0 md:border-neutral-200 xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1">
+							style={{
+								backgroundColor: 'var(--theme-button-bg)',
+								borderColor: 'var(--theme-button-border)',
+								color: 'var(--theme-button-text)'
+							}}
+							className="relative size-9 cursor-pointer p-0 xl:h-9 xl:w-60 xl:justify-between xl:px-2! xl:py-1 theme-button-hover">
 							<span className="hidden xl:inline-flex">Search...</span>
 							<span className="sr-only">Search</span>
 							<SearchIcon className="size-4" aria-hidden="true" />
@@ -101,8 +130,12 @@ export function Header() {
 							<Button
 								size="icon"
 								aria-label="Settings"
-								className="size-9 cursor-pointer hover:bg-neutral-200 p-0">
-								<Settings className="size-4" aria-hidden="true" />
+								style={{
+									backgroundColor: 'var(--theme-button-bg)',
+									borderColor: 'var(--theme-button-border)'
+								}}
+								className="size-9 cursor-pointer p-0 theme-button-hover">
+								<Settings className="size-4" aria-hidden="true" style={{ color: 'var(--theme-button-text)' }} />
 							</Button>
 						</Link>
 					)}
@@ -118,7 +151,8 @@ export function Header() {
 							<MenuIcon className="size-4" aria-hidden="true" />
 						</Button>
 						<SheetContent
-							className="bg-background/95 supports-[backdrop-filter]:bg-background/80 gap-0 backdrop-blur-lg border-r-gray-200"
+							className="gap-0 backdrop-blur-lg supports-[backdrop-filter]:bg-background/80"
+							style={{ backgroundColor: 'var(--theme-bg-secondary)', borderColor: 'var(--theme-border-primary)' }}
 							showClose={false}
 							side="left">
 							<div className="grid gap-y-2 overflow-y-auto px-4 pt-12 pb-5">
@@ -133,21 +167,21 @@ export function Header() {
 									</a>
 								))}
 							</div>
-							<SheetFooter className="border-t border-gray-200">
+							<SheetFooter className="border-t" style={{ borderColor: 'var(--theme-border-primary)' }}>
 								{isAuthenticated ? (
 									<div className="flex flex-col gap-3 w-full">
-										<div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 border border-gray-200">
+										<div className="flex items-center gap-3 p-3 rounded-lg" style={{ backgroundColor: 'var(--theme-bg-tertiary)', borderColor: 'var(--theme-border-primary)' }}>
 											<Avatar className="h-10 w-10">
 												<AvatarImage src={user?.profilePicture} alt={user?.username || user?.email} />
-												<AvatarFallback className="bg-gray-200">
-													<UserIcon className="h-5 w-5 text-gray-400" />
+												<AvatarFallback style={{ backgroundColor: 'var(--theme-avatar-bg)' }}>
+													<UserIcon className="h-5 w-5" style={{ color: 'var(--theme-avatar-icon)' }} />
 												</AvatarFallback>
 											</Avatar>
 											<div className="flex-1">
-												<p className="text-sm font-medium text-gray-900">
+												<p className="text-sm font-medium" style={{ color: 'var(--theme-text-primary)' }}>
 													{user?.username || user?.email}
 												</p>
-												<p className="text-xs text-gray-500">
+												<p className="text-xs" style={{ color: 'var(--theme-text-tertiary)' }}>
 													{user?.email}
 												</p>
 											</div>
@@ -155,14 +189,25 @@ export function Header() {
 										<Button
 											variant="outline"
 											onClick={handleLogout}
-											className="w-full flex items-center justify-center gap-2 border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer">
+											style={{
+												backgroundColor: 'var(--theme-button-bg)',
+												borderColor: 'var(--theme-button-border)',
+												color: 'var(--theme-button-text)'
+											}}
+											className="w-full flex items-center justify-center gap-2 cursor-pointer theme-button-hover">
 											<LogOut className="h-4 w-4" />
 											Logout
 										</Button>
 									</div>
 								) : (
 									<>
-										<Button asChild className="hover:bg-neutral-300 cursor-pointer border-neutral-200 shadow-md border" onClick={() => setOpen(false)}>
+										<Button asChild
+											style={{
+												backgroundColor: 'var(--theme-button-bg)',
+												borderColor: 'var(--theme-button-border)',
+												color: 'var(--theme-button-text)'
+											}}
+											className="hover:bg-neutral-300 cursor-pointer shadow-md border theme-button-hover" onClick={() => setOpen(false)}>
 											<Link to="/signup">Sign up</Link>
 										</Button>
 										<Button asChild className="bg-black text-white hover:bg-neutral-800 cursor-pointer" onClick={() => setOpen(false)}>
